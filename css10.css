@@ -1,0 +1,55 @@
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body { font-family: "Times New Roman", serif; }
+
+/* ---------- Mobile styles first ---------- */
+.navbar {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    background-color: #222;
+    padding: 1rem;
+}
+
+.logo { color: white; font-size: 1.4rem; font-weight: bold; }
+
+a { display: inline-block; color: white; text-decoration: none; }
+a:hover { color: #ffb300; }
+
+.actions { display: flex; gap: 1rem; font-weight: bold; }
+
+/* Checkbox is invisible but still works with the keyboard */
+#menu-toggle { position: absolute; opacity: 0; }
+
+.hamburger { color: white; font-size: 1.8rem; cursor: pointer; }
+#menu-toggle:focus-visible + .hamburger { outline: 2px solid #ffb300; }
+
+/* Menu is hidden until the checkbox is checked */
+.links {
+    display: none;
+    order: 1;                 /* move menu below the top row */
+    width: 100%;
+    flex-direction: column;
+    align-items: center;
+    list-style: none;
+}
+
+.links a { padding: 0.6rem; }
+
+#menu-toggle:checked ~ .links { display: flex; }
+
+main { padding: 1rem; }
+
+/* ---------- Tablet and desktop ---------- */
+@media (min-width: 769px) {
+    .hamburger, #menu-toggle { display: none; }
+
+    .links {
+        display: flex;
+        flex-direction: row;
+        order: 0;
+        width: auto;
+        gap: 1rem;
+    }
+}

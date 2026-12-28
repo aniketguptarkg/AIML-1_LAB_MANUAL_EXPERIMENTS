@@ -1,0 +1,45 @@
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body { font-family: "Times New Roman", serif; }
+
+/* Flexbox container */
+.container {
+    display: flex;
+    flex-direction: row;       /* cards side by side */
+    justify-content: center;   /* horizontal alignment */
+    align-items: center;       /* vertical alignment */
+    flex-wrap: wrap;
+    gap: 20px;
+    min-height: 100vh;
+    padding: 20px;
+}
+
+.card {
+    display: flex;
+    flex-direction: column;    /* content stacked top to bottom */
+    align-items: center;
+    gap: 6px;
+    width: 250px;
+    padding: 20px;
+    border-radius: 10px;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.15);
+}
+
+.avatar {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 70px;
+    height: 70px;
+    border-radius: 50%;
+    background-color: #007bff;
+    color: white;
+    font-weight: bold;
+}
+
+p { color: #666; font-size: 14px; }
+
+/* Mobile: cards in one column */
+@media (max-width: 600px) {
+    .container { flex-direction: column; }
+}
